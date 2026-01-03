@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-kube-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: go-kube
+  template:
+    metadata:
+      labels:
+        app: go-kube
+    spec:
+      containers:
+      - name: go-kube
+        image: rudraprasad792619/go-kube:v1
+        ports:
+        - containerPort: 6969
+        envFrom:
+        - secretRef:
+            name: go-kube-secret
